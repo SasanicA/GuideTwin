@@ -1,0 +1,41 @@
+<!doctype html><html><head><meta charset="utf-8">
+<title>GuideTwin decision - patient_003</title>
+<style>
+ body{font-family:system-ui,Arial,sans-serif;margin:2rem;color:#1a2238;max-width:980px}
+ h1{color:#2b3a67} h2{color:#2b3a67;margin-top:1.6rem}
+ table{border-collapse:collapse;margin:.6rem 0;width:100%}
+ td,th{border:1px solid #d0d7e2;padding:6px 10px;font-size:14px;text-align:left;vertical-align:top}
+ th{background:#eef2f8}
+ .rec{background:#f7f9fc;padding:.6rem 1rem;margin:.8rem 0;border-radius:4px}
+ .rec-head{font-weight:700;color:#2b3a67}
+ .snip{color:#555;font-style:italic}
+ details{margin:.3rem 0} summary{cursor:pointer;color:#2b3a67}
+ .note{color:#777;font-size:12px;margin-top:2rem}
+</style></head><body>
+<h1>GuideTwin decision - patient patient_003</h1>
+<p>This is a synthetic 62-year-old with colorectal cancer. The pipeline surfaced 1 recommendation. This describes rules firing over a synthetic patient against a hand-written guideline subset, not validated clinical advice.</p>
+
+<h2>Extracted patient state</h2>
+<table><tr><th>Field</th><th>Value</th></tr><tr><td>patient_id</td><td>patient_003</td></tr><tr><td>age</td><td>62</td></tr><tr><td>condition</td><td>colorectal cancer</td></tr><tr><td>stage</td><td>III</td></tr><tr><td>measurements</td><td>egfr=72.0</td></tr><tr><td>problems</td><td>lymph node involvement</td></tr></table>
+
+<h2>Recommendations</h2>
+
+            <div class="rec" style="border-left:5px solid #0a7d33">
+              <div class="rec-head">CRC-ADJUVANT - strong</div>
+              <p>Discuss adjuvant chemotherapy after surgery, as it improves survival in stage III disease.</p>
+              <details open><summary>Why (triggered by)</summary><ul><li>condition is colorectal cancer</li><li>stage III in [&#x27;III&#x27;]</li></ul></details>
+              <details><summary>Guideline citations</summary><ul><li>Adjuvant chemotherapy in stage III colorectal cancer - Synthetic Oncology Guideline (teaching subset) / Colorectal / adjuvant therapy (score 0.48)<br><span class='snip'>Adjuvant chemotherapy after curative resection improves survival in stage III colorectal cancer and should be discussed with the patient.</span></li></ul></details>
+              
+            </div>
+
+
+
+<h2>Plain-language explanations</h2>
+<ul><li>Suggestion (strong): Discuss adjuvant chemotherapy after surgery, as it improves survival in stage III disease. This was triggered because condition is colorectal cancer and stage III in [&#x27;III&#x27;]. It is grounded in a guideline passage (Synthetic Oncology Guideline (teaching subset), Colorectal / adjuvant therapy, retrieval score 0.48): &quot;Adjuvant chemotherapy after curative resection improves survival in stage III colorectal cancer and should be discussed with the patient.&quot;</li></ul>
+
+<h2>Agent trace (what the orchestrator did)</h2>
+<table><tr><th>#</th><th>Step</th><th>Summary</th></tr><tr><td>1</td><td>extract</td><td>condition=colorectal cancer, stage=III, 1 measurements, 0 flags</td></tr><tr><td>2</td><td>scope</td><td>6 candidate rule(s) of 10 via the rule graph</td></tr><tr><td>3</td><td>reason</td><td>1 rule(s) fired</td></tr><tr><td>4</td><td>ground</td><td>retrieval mode=embedding, citations attached per recommendation</td></tr><tr><td>5</td><td>safety</td><td>0 finding(s), 0 block-level, 0 recommendation(s) held back</td></tr><tr><td>6</td><td>explain</td><td>explanations ready for 1 recommendation(s)</td></tr></table>
+
+<p class="note">Demonstration on synthetic data against a hand-written guideline
+subset. Not a medical device and not validated. Do not use for clinical decisions.</p>
+</body></html>

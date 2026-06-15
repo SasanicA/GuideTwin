@@ -1,0 +1,135 @@
+{
+  "patient_id": "patient_002",
+  "state": {
+    "patient_id": "patient_002",
+    "age": 54,
+    "sex": "female",
+    "condition": "breast cancer",
+    "stage": null,
+    "measurements": {},
+    "flags": {
+      "hormone_receptor_positive": true
+    },
+    "medications": [],
+    "allergies": [
+      "penicillin"
+    ],
+    "problems": [],
+    "findings": [],
+    "source_text": "A 54-year-old woman has hormone-receptor-positive breast cancer and has completed\nsurgery and adjuvant radiotherapy. She is now being seen to plan ongoing care.\nShe has no other significant medical history. Kidney function is normal. She has a\ndocumented allergy to penicillin."
+  },
+  "recommendations": [
+    {
+      "rule_id": "BREAST-ENDOCRINE",
+      "text": "Offer adjuvant endocrine therapy and plan the expected duration, since it lowers the risk of recurrence in hormone-receptor-positive disease.",
+      "strength": "strong",
+      "condition_topic": "breast cancer",
+      "triggered_by": [
+        "condition is breast cancer",
+        "hormone_receptor_positive is present"
+      ],
+      "citations": [
+        {
+          "rule_id": "BREAST-ENDOCRINE",
+          "title": "Endocrine therapy in hormone-receptor-positive breast cancer",
+          "source": "Synthetic Oncology Guideline (teaching subset)",
+          "section": "Breast / adjuvant therapy",
+          "score": 0.6445,
+          "snippet": "Adjuvant endocrine therapy is recommended for hormone-receptor-positive breast cancer after primary treatment, because it reduces the risk of recurrence."
+        }
+      ],
+      "safety": [],
+      "surfaced": true
+    },
+    {
+      "rule_id": "BREAST-SURVEILLANCE",
+      "text": "Arrange regular clinical follow-up and annual imaging of the remaining breast tissue, rather than routine intensive whole-body imaging.",
+      "strength": "conditional",
+      "condition_topic": "breast cancer",
+      "triggered_by": [
+        "condition is breast cancer"
+      ],
+      "citations": [
+        {
+          "rule_id": "BREAST-SURVEILLANCE",
+          "title": "Post-treatment surveillance in breast cancer",
+          "source": "Synthetic Oncology Guideline (teaching subset)",
+          "section": "Breast / surveillance",
+          "score": 0.3282,
+          "snippet": "After completing primary treatment for breast cancer, surveillance should consist of regular clinical examination and annual mammography of any remaining breast tissue."
+        }
+      ],
+      "safety": [],
+      "surfaced": true
+    }
+  ],
+  "safety": [],
+  "trace": {
+    "patient_id": "patient_002",
+    "steps": [
+      {
+        "name": "extract",
+        "summary": "condition=breast cancer, stage=-, 0 measurements, 1 flags",
+        "detail": {
+          "backend": "rules",
+          "condition": "breast cancer"
+        }
+      },
+      {
+        "name": "scope",
+        "summary": "6 candidate rule(s) of 10 via the rule graph",
+        "detail": {
+          "graph": {
+            "n_nodes": 24,
+            "n_edges": 20,
+            "by_kind": {
+              "rule": 10,
+              "condition": 6,
+              "stage": 1,
+              "flag": 4,
+              "measurement": 3
+            }
+          },
+          "candidate_ids": [
+            "BREAST-ENDOCRINE",
+            "BREAST-SURVEILLANCE",
+            "RENAL-DOSE-REVIEW",
+            "DEP-FIRSTLINE",
+            "DEP-SUICIDE-RISK",
+            "DEP-SSRI-AGE-CAUTION"
+          ]
+        }
+      },
+      {
+        "name": "reason",
+        "summary": "2 rule(s) fired",
+        "detail": {
+          "fired_ids": [
+            "BREAST-ENDOCRINE",
+            "BREAST-SURVEILLANCE"
+          ]
+        }
+      },
+      {
+        "name": "ground",
+        "summary": "retrieval mode=embedding, citations attached per recommendation",
+        "detail": {
+          "query": "breast cancer hormone receptor positive",
+          "mode": "embedding"
+        }
+      },
+      {
+        "name": "safety",
+        "summary": "0 finding(s), 0 block-level, 0 recommendation(s) held back",
+        "detail": {
+          "findings": []
+        }
+      },
+      {
+        "name": "explain",
+        "summary": "explanations ready for 2 recommendation(s)",
+        "detail": {}
+      }
+    ]
+  }
+}

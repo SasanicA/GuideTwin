@@ -1,0 +1,133 @@
+{
+  "patient_id": "patient_004",
+  "state": {
+    "patient_id": "patient_004",
+    "age": 22,
+    "sex": null,
+    "condition": "depression",
+    "stage": null,
+    "measurements": {
+      "phq9": 16.0
+    },
+    "flags": {},
+    "medications": [],
+    "allergies": [],
+    "problems": [],
+    "findings": [],
+    "source_text": "A 22-year-old patient presents with low mood, loss of interest, and poor sleep\nover the past two months. A PHQ-9 questionnaire scored 16, consistent with\nmoderate to moderately severe depression. There is no current suicidal ideation.\nThe patient is otherwise healthy and is not currently taking any medication."
+  },
+  "recommendations": [
+    {
+      "rule_id": "DEP-FIRSTLINE",
+      "text": "Offer evidence-based psychotherapy, an antidepressant, or both, chosen together with the patient based on preference and prior response.",
+      "strength": "strong",
+      "condition_topic": "depression",
+      "triggered_by": [
+        "condition is depression",
+        "age 22 >= 18",
+        "phq9 16.0 >= 10.0"
+      ],
+      "citations": [
+        {
+          "rule_id": "DEP-FIRSTLINE",
+          "title": "First-line treatment of moderate depression",
+          "source": "Synthetic Mental Health Guideline (teaching subset)",
+          "section": "Depression / first-line",
+          "score": 0.5784,
+          "snippet": "For adults with moderate major depressive disorder, first-line options include evidence-based psychotherapy, antidepressant medication, or a combination."
+        }
+      ],
+      "safety": [],
+      "surfaced": true
+    },
+    {
+      "rule_id": "DEP-SSRI-AGE-CAUTION",
+      "text": "Arrange close follow-up in the first weeks of treatment, since younger patients warrant closer monitoring after starting an antidepressant.",
+      "strength": "conditional",
+      "condition_topic": "depression",
+      "triggered_by": [
+        "condition is depression",
+        "age 22 <= 24"
+      ],
+      "citations": [
+        {
+          "rule_id": "DEP-SSRI-AGE-CAUTION",
+          "title": "Extra caution with antidepressants in young patients",
+          "source": "Synthetic Mental Health Guideline (teaching subset)",
+          "section": "Depression / monitoring",
+          "score": 0.3265,
+          "snippet": "Patients under 25 who start an antidepressant warrant closer monitoring in the early weeks of treatment."
+        }
+      ],
+      "safety": [],
+      "surfaced": true
+    }
+  ],
+  "safety": [],
+  "trace": {
+    "patient_id": "patient_004",
+    "steps": [
+      {
+        "name": "extract",
+        "summary": "condition=depression, stage=-, 1 measurements, 0 flags",
+        "detail": {
+          "backend": "rules",
+          "condition": "depression"
+        }
+      },
+      {
+        "name": "scope",
+        "summary": "4 candidate rule(s) of 10 via the rule graph",
+        "detail": {
+          "graph": {
+            "n_nodes": 24,
+            "n_edges": 20,
+            "by_kind": {
+              "rule": 10,
+              "condition": 6,
+              "stage": 1,
+              "flag": 4,
+              "measurement": 3
+            }
+          },
+          "candidate_ids": [
+            "RENAL-DOSE-REVIEW",
+            "DEP-FIRSTLINE",
+            "DEP-SUICIDE-RISK",
+            "DEP-SSRI-AGE-CAUTION"
+          ]
+        }
+      },
+      {
+        "name": "reason",
+        "summary": "2 rule(s) fired",
+        "detail": {
+          "fired_ids": [
+            "DEP-FIRSTLINE",
+            "DEP-SSRI-AGE-CAUTION"
+          ]
+        }
+      },
+      {
+        "name": "ground",
+        "summary": "retrieval mode=embedding, citations attached per recommendation",
+        "detail": {
+          "query": "depression phq9",
+          "mode": "embedding"
+        }
+      },
+      {
+        "name": "safety",
+        "summary": "0 finding(s), 0 block-level, 0 recommendation(s) held back",
+        "detail": {
+          "findings": []
+        }
+      },
+      {
+        "name": "explain",
+        "summary": "explanations ready for 2 recommendation(s)",
+        "detail": {}
+      }
+    ]
+  }
+}

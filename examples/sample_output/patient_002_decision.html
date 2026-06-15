@@ -1,0 +1,48 @@
+<!doctype html><html><head><meta charset="utf-8">
+<title>GuideTwin decision - patient_002</title>
+<style>
+ body{font-family:system-ui,Arial,sans-serif;margin:2rem;color:#1a2238;max-width:980px}
+ h1{color:#2b3a67} h2{color:#2b3a67;margin-top:1.6rem}
+ table{border-collapse:collapse;margin:.6rem 0;width:100%}
+ td,th{border:1px solid #d0d7e2;padding:6px 10px;font-size:14px;text-align:left;vertical-align:top}
+ th{background:#eef2f8}
+ .rec{background:#f7f9fc;padding:.6rem 1rem;margin:.8rem 0;border-radius:4px}
+ .rec-head{font-weight:700;color:#2b3a67}
+ .snip{color:#555;font-style:italic}
+ details{margin:.3rem 0} summary{cursor:pointer;color:#2b3a67}
+ .note{color:#777;font-size:12px;margin-top:2rem}
+</style></head><body>
+<h1>GuideTwin decision - patient patient_002</h1>
+<p>This is a synthetic 54-year-old female with breast cancer. The pipeline surfaced 2 recommendations. This describes rules firing over a synthetic patient against a hand-written guideline subset, not validated clinical advice.</p>
+
+<h2>Extracted patient state</h2>
+<table><tr><th>Field</th><th>Value</th></tr><tr><td>patient_id</td><td>patient_002</td></tr><tr><td>age</td><td>54</td></tr><tr><td>sex</td><td>female</td></tr><tr><td>condition</td><td>breast cancer</td></tr><tr><td>flags</td><td>hormone_receptor_positive</td></tr><tr><td>allergies</td><td>penicillin</td></tr></table>
+
+<h2>Recommendations</h2>
+
+            <div class="rec" style="border-left:5px solid #0a7d33">
+              <div class="rec-head">BREAST-ENDOCRINE - strong</div>
+              <p>Offer adjuvant endocrine therapy and plan the expected duration, since it lowers the risk of recurrence in hormone-receptor-positive disease.</p>
+              <details open><summary>Why (triggered by)</summary><ul><li>condition is breast cancer</li><li>hormone_receptor_positive is present</li></ul></details>
+              <details><summary>Guideline citations</summary><ul><li>Endocrine therapy in hormone-receptor-positive breast cancer - Synthetic Oncology Guideline (teaching subset) / Breast / adjuvant therapy (score 0.64)<br><span class='snip'>Adjuvant endocrine therapy is recommended for hormone-receptor-positive breast cancer after primary treatment, because it reduces the risk of recurrence.</span></li></ul></details>
+              
+            </div>
+            <div class="rec" style="border-left:5px solid #0a7d33">
+              <div class="rec-head">BREAST-SURVEILLANCE - conditional</div>
+              <p>Arrange regular clinical follow-up and annual imaging of the remaining breast tissue, rather than routine intensive whole-body imaging.</p>
+              <details open><summary>Why (triggered by)</summary><ul><li>condition is breast cancer</li></ul></details>
+              <details><summary>Guideline citations</summary><ul><li>Post-treatment surveillance in breast cancer - Synthetic Oncology Guideline (teaching subset) / Breast / surveillance (score 0.33)<br><span class='snip'>After completing primary treatment for breast cancer, surveillance should consist of regular clinical examination and annual mammography of any remaining breast tissue.</span></li></ul></details>
+              
+            </div>
+
+
+
+<h2>Plain-language explanations</h2>
+<ul><li>Suggestion (strong): Offer adjuvant endocrine therapy and plan the expected duration, since it lowers the risk of recurrence in hormone-receptor-positive disease. This was triggered because condition is breast cancer and hormone_receptor_positive is present. It is grounded in a guideline passage (Synthetic Oncology Guideline (teaching subset), Breast / adjuvant therapy, retrieval score 0.64): &quot;Adjuvant endocrine therapy is recommended for hormone-receptor-positive breast cancer after primary treatment, because it reduces the risk of recurrence.&quot;</li><li>Suggestion (conditional): Arrange regular clinical follow-up and annual imaging of the remaining breast tissue, rather than routine intensive whole-body imaging. This was triggered because condition is breast cancer. It is grounded in a guideline passage (Synthetic Oncology Guideline (teaching subset), Breast / surveillance, retrieval score 0.33): &quot;After completing primary treatment for breast cancer, surveillance should consist of regular clinical examination and annual mammography of any remaining breast tissue.&quot;</li></ul>
+
+<h2>Agent trace (what the orchestrator did)</h2>
+<table><tr><th>#</th><th>Step</th><th>Summary</th></tr><tr><td>1</td><td>extract</td><td>condition=breast cancer, stage=-, 0 measurements, 1 flags</td></tr><tr><td>2</td><td>scope</td><td>6 candidate rule(s) of 10 via the rule graph</td></tr><tr><td>3</td><td>reason</td><td>2 rule(s) fired</td></tr><tr><td>4</td><td>ground</td><td>retrieval mode=embedding, citations attached per recommendation</td></tr><tr><td>5</td><td>safety</td><td>0 finding(s), 0 block-level, 0 recommendation(s) held back</td></tr><tr><td>6</td><td>explain</td><td>explanations ready for 2 recommendation(s)</td></tr></table>
+
+<p class="note">Demonstration on synthetic data against a hand-written guideline
+subset. Not a medical device and not validated. Do not use for clinical decisions.</p>
+</body></html>

@@ -1,0 +1,17 @@
+# Streamlit configuration for the GuideTwin viewer.
+
+[browser]
+# Do not ask for an email address on first launch, and do not send usage stats.
+gatherUsageStats = false
+
+[server]
+# Use polling and watch only the project's own files. This keeps the file watcher
+# from trying to import every optional third-party module (for example the
+# transformers image processors that need torchvision), which otherwise prints a
+# long list of harmless "ModuleNotFoundError" warnings on startup.
+fileWatcherType = "poll"
+
+[runner]
+# Streamlit reruns the script top to bottom on every interaction. Our heavy
+# objects (rules, graph, retriever) are cached, so this stays fast.
+fastReruns = true

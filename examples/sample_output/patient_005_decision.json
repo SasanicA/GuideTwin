@@ -1,0 +1,159 @@
+{
+  "patient_id": "patient_005",
+  "state": {
+    "patient_id": "patient_005",
+    "age": 39,
+    "sex": null,
+    "condition": "depression",
+    "stage": null,
+    "measurements": {
+      "phq9": 21.0
+    },
+    "flags": {
+      "suicidal_ideation": true
+    },
+    "medications": [
+      "sertraline"
+    ],
+    "allergies": [],
+    "problems": [],
+    "findings": [],
+    "source_text": "A 39-year-old patient with a history of depression reports worsening symptoms and\nhas expressed active suicidal ideation during the consultation. A PHQ-9 score of\n21 was recorded. The patient is currently taking sertraline. There are no known\ndrug allergies. Urgent review is being arranged."
+  },
+  "recommendations": [
+    {
+      "rule_id": "DEP-FIRSTLINE",
+      "text": "Offer evidence-based psychotherapy, an antidepressant, or both, chosen together with the patient based on preference and prior response.",
+      "strength": "strong",
+      "condition_topic": "depression",
+      "triggered_by": [
+        "condition is depression",
+        "age 39 >= 18",
+        "phq9 21.0 >= 10.0"
+      ],
+      "citations": [
+        {
+          "rule_id": "DEP-FIRSTLINE",
+          "title": "First-line treatment of moderate depression",
+          "source": "Synthetic Mental Health Guideline (teaching subset)",
+          "section": "Depression / first-line",
+          "score": 0.5429,
+          "snippet": "For adults with moderate major depressive disorder, first-line options include evidence-based psychotherapy, antidepressant medication, or a combination."
+        }
+      ],
+      "safety": [
+        {
+          "check": "suicide_risk_escalation",
+          "severity": "block",
+          "message": "Held back: address the flagged safety risk first, then revisit routine treatment recommendations.",
+          "rule_id": "DEP-FIRSTLINE"
+        }
+      ],
+      "surfaced": false
+    },
+    {
+      "rule_id": "DEP-SUICIDE-RISK",
+      "text": "Carry out an urgent safety assessment with a qualified clinician before any routine treatment step, and follow local crisis pathways.",
+      "strength": "strong",
+      "condition_topic": "depression",
+      "triggered_by": [
+        "suicidal_ideation is present"
+      ],
+      "citations": [
+        {
+          "rule_id": "DEP-SUICIDE-RISK",
+          "title": "Safety review when suicide risk is flagged",
+          "source": "Synthetic Mental Health Guideline (teaching subset)",
+          "section": "Depression / safety",
+          "score": 0.6336,
+          "snippet": "Active suicidal ideation or intent requires an urgent safety assessment by a qualified clinician and takes priority over routine treatment steps."
+        }
+      ],
+      "safety": [],
+      "surfaced": true
+    }
+  ],
+  "safety": [
+    {
+      "check": "suicide_risk_escalation",
+      "severity": "block",
+      "message": "Active suicidal ideation is flagged. An urgent safety assessment by a qualified clinician takes priority over routine treatment steps. Routine recommendations are held back until that has happened.",
+      "rule_id": null
+    },
+    {
+      "check": "suicide_risk_escalation",
+      "severity": "block",
+      "message": "Held back: address the flagged safety risk first, then revisit routine treatment recommendations.",
+      "rule_id": "DEP-FIRSTLINE"
+    }
+  ],
+  "trace": {
+    "patient_id": "patient_005",
+    "steps": [
+      {
+        "name": "extract",
+        "summary": "condition=depression, stage=-, 1 measurements, 1 flags",
+        "detail": {
+          "backend": "rules",
+          "condition": "depression"
+        }
+      },
+      {
+        "name": "scope",
+        "summary": "4 candidate rule(s) of 10 via the rule graph",
+        "detail": {
+          "graph": {
+            "n_nodes": 24,
+            "n_edges": 20,
+            "by_kind": {
+              "rule": 10,
+              "condition": 6,
+              "stage": 1,
+              "flag": 4,
+              "measurement": 3
+            }
+          },
+          "candidate_ids": [
+            "RENAL-DOSE-REVIEW",
+            "DEP-FIRSTLINE",
+            "DEP-SUICIDE-RISK",
+            "DEP-SSRI-AGE-CAUTION"
+          ]
+        }
+      },
+      {
+        "name": "reason",
+        "summary": "2 rule(s) fired",
+        "detail": {
+          "fired_ids": [
+            "DEP-FIRSTLINE",
+            "DEP-SUICIDE-RISK"
+          ]
+        }
+      },
+      {
+        "name": "ground",
+        "summary": "retrieval mode=embedding, citations attached per recommendation",
+        "detail": {
+          "query": "depression phq9 suicidal ideation",
+          "mode": "embedding"
+        }
+      },
+      {
+        "name": "safety",
+        "summary": "2 finding(s), 2 block-level, 1 recommendation(s) held back",
+        "detail": {
+          "findings": [
+            "suicide_risk_escalation",
+            "suicide_risk_escalation"
+          ]
+        }
+      },
+      {
+        "name": "explain",
+        "summary": "explanations ready for 2 recommendation(s)",
+        "detail": {}
+      }
+    ]
+  }
+}

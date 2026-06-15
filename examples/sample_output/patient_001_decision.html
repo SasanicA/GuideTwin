@@ -1,0 +1,48 @@
+<!doctype html><html><head><meta charset="utf-8">
+<title>GuideTwin decision - patient_001</title>
+<style>
+ body{font-family:system-ui,Arial,sans-serif;margin:2rem;color:#1a2238;max-width:980px}
+ h1{color:#2b3a67} h2{color:#2b3a67;margin-top:1.6rem}
+ table{border-collapse:collapse;margin:.6rem 0;width:100%}
+ td,th{border:1px solid #d0d7e2;padding:6px 10px;font-size:14px;text-align:left;vertical-align:top}
+ th{background:#eef2f8}
+ .rec{background:#f7f9fc;padding:.6rem 1rem;margin:.8rem 0;border-radius:4px}
+ .rec-head{font-weight:700;color:#2b3a67}
+ .snip{color:#555;font-style:italic}
+ details{margin:.3rem 0} summary{cursor:pointer;color:#2b3a67}
+ .note{color:#777;font-size:12px;margin-top:2rem}
+</style></head><body>
+<h1>GuideTwin decision - patient patient_001</h1>
+<p>This is a synthetic 64-year-old male with non-small cell lung cancer. The pipeline surfaced 2 recommendations. This describes rules firing over a synthetic patient against a hand-written guideline subset, not validated clinical advice.</p>
+
+<h2>Extracted patient state</h2>
+<table><tr><th>Field</th><th>Value</th></tr><tr><td>patient_id</td><td>patient_001</td></tr><tr><td>age</td><td>64</td></tr><tr><td>sex</td><td>male</td></tr><tr><td>condition</td><td>non-small cell lung cancer</td></tr><tr><td>stage</td><td>IV</td></tr><tr><td>measurements</td><td>egfr=38.0</td></tr><tr><td>medications</td><td>amlodipine</td></tr><tr><td>problems</td><td>metastatic disease, hypertension</td></tr></table>
+
+<h2>Recommendations</h2>
+
+            <div class="rec" style="border-left:5px solid #0a7d33">
+              <div class="rec-head">LUNG-MOLECULAR - strong</div>
+              <p>Order broad molecular profiling (including EGFR, ALK, ROS1, and PD-L1) before selecting first-line systemic therapy, so that targeted options are not missed.</p>
+              <details open><summary>Why (triggered by)</summary><ul><li>condition is non-small cell lung cancer</li><li>stage IV in [&#x27;III&#x27;, &#x27;IV&#x27;]</li></ul></details>
+              <details><summary>Guideline citations</summary><ul><li>Molecular testing in advanced NSCLC - Synthetic Oncology Guideline (teaching subset) / NSCLC / systemic therapy (score 0.52)<br><span class='snip'>In advanced non-small cell lung cancer, broad molecular profiling is recommended before first-line systemic therapy.</span></li></ul></details>
+              
+            </div>
+            <div class="rec" style="border-left:5px solid #0a7d33">
+              <div class="rec-head">RENAL-DOSE-REVIEW - strong</div>
+              <p>Review and adjust the dose of renally cleared drugs and avoid nephrotoxic combinations, because reduced clearance raises the risk of toxicity.</p>
+              <details open><summary>Why (triggered by)</summary><ul><li>egfr 38.0 &lt; 45.0</li></ul></details>
+              <details><summary>Guideline citations</summary><ul><li>Dose review in reduced kidney function - Synthetic Supportive Care Guideline (teaching subset) / Supportive care / renal dosing (score 0.39)<br><span class='snip'>Reduced kidney function lowers the clearance of many drugs and their metabolites.</span></li></ul></details>
+              
+            </div>
+
+
+
+<h2>Plain-language explanations</h2>
+<ul><li>Suggestion (strong): Order broad molecular profiling (including EGFR, ALK, ROS1, and PD-L1) before selecting first-line systemic therapy, so that targeted options are not missed. This was triggered because condition is non-small cell lung cancer and stage IV in [&#x27;III&#x27;, &#x27;IV&#x27;]. It is grounded in a guideline passage (Synthetic Oncology Guideline (teaching subset), NSCLC / systemic therapy, retrieval score 0.52): &quot;In advanced non-small cell lung cancer, broad molecular profiling is recommended before first-line systemic therapy.&quot;</li><li>Suggestion (strong): Review and adjust the dose of renally cleared drugs and avoid nephrotoxic combinations, because reduced clearance raises the risk of toxicity. This was triggered because egfr 38.0 &lt; 45.0. It is grounded in a guideline passage (Synthetic Supportive Care Guideline (teaching subset), Supportive care / renal dosing, retrieval score 0.39): &quot;Reduced kidney function lowers the clearance of many drugs and their metabolites.&quot;</li></ul>
+
+<h2>Agent trace (what the orchestrator did)</h2>
+<table><tr><th>#</th><th>Step</th><th>Summary</th></tr><tr><td>1</td><td>extract</td><td>condition=non-small cell lung cancer, stage=IV, 1 measurements, 0 flags</td></tr><tr><td>2</td><td>scope</td><td>7 candidate rule(s) of 10 via the rule graph</td></tr><tr><td>3</td><td>reason</td><td>2 rule(s) fired</td></tr><tr><td>4</td><td>ground</td><td>retrieval mode=embedding, citations attached per recommendation</td></tr><tr><td>5</td><td>safety</td><td>0 finding(s), 0 block-level, 0 recommendation(s) held back</td></tr><tr><td>6</td><td>explain</td><td>explanations ready for 2 recommendation(s)</td></tr></table>
+
+<p class="note">Demonstration on synthetic data against a hand-written guideline
+subset. Not a medical device and not validated. Do not use for clinical decisions.</p>
+</body></html>

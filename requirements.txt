@@ -1,0 +1,18 @@
+# Core pipeline dependencies. For development install with uv (see README),
+# or: pip install -r requirements.txt
+pydantic>=2.6
+numpy>=1.26
+networkx>=3.2
+requests>=2.31
+pyyaml>=6.0
+
+# Optional: real sentence embeddings for retrieval (RAG). Without these the
+# retriever uses a transparent lexical scorer, so everything still runs offline.
+# sentence-transformers>=2.7
+# torch>=2.2
+
+# Optional: Streamlit viewer.
+# streamlit>=1.30
+
+# Tests:
+# pytest>=8.0

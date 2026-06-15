@@ -1,0 +1,113 @@
+{
+  "patient_id": "patient_003",
+  "state": {
+    "patient_id": "patient_003",
+    "age": 62,
+    "sex": null,
+    "condition": "colorectal cancer",
+    "stage": "III",
+    "measurements": {
+      "egfr": 72.0
+    },
+    "flags": {},
+    "medications": [],
+    "allergies": [],
+    "problems": [
+      "lymph node involvement"
+    ],
+    "findings": [],
+    "source_text": "A 62-year-old patient with stage III colorectal cancer underwent curative\nsurgical resection last month. Pathology confirmed lymph node involvement. The\npatient is fit, with an eGFR of 72 mL/min/1.73m2, and is attending to discuss\nwhat should happen after surgery. No known allergies."
+  },
+  "recommendations": [
+    {
+      "rule_id": "CRC-ADJUVANT",
+      "text": "Discuss adjuvant chemotherapy after surgery, as it improves survival in stage III disease.",
+      "strength": "strong",
+      "condition_topic": "colorectal cancer",
+      "triggered_by": [
+        "condition is colorectal cancer",
+        "stage III in ['III']"
+      ],
+      "citations": [
+        {
+          "rule_id": "CRC-ADJUVANT",
+          "title": "Adjuvant chemotherapy in stage III colorectal cancer",
+          "source": "Synthetic Oncology Guideline (teaching subset)",
+          "section": "Colorectal / adjuvant therapy",
+          "score": 0.4793,
+          "snippet": "Adjuvant chemotherapy after curative resection improves survival in stage III colorectal cancer and should be discussed with the patient."
+        }
+      ],
+      "safety": [],
+      "surfaced": true
+    }
+  ],
+  "safety": [],
+  "trace": {
+    "patient_id": "patient_003",
+    "steps": [
+      {
+        "name": "extract",
+        "summary": "condition=colorectal cancer, stage=III, 1 measurements, 0 flags",
+        "detail": {
+          "backend": "rules",
+          "condition": "colorectal cancer"
+        }
+      },
+      {
+        "name": "scope",
+        "summary": "6 candidate rule(s) of 10 via the rule graph",
+        "detail": {
+          "graph": {
+            "n_nodes": 24,
+            "n_edges": 20,
+            "by_kind": {
+              "rule": 10,
+              "condition": 6,
+              "stage": 1,
+              "flag": 4,
+              "measurement": 3
+            }
+          },
+          "candidate_ids": [
+            "LUNG-MOLECULAR",
+            "CRC-ADJUVANT",
+            "RENAL-DOSE-REVIEW",
+            "DEP-FIRSTLINE",
+            "DEP-SUICIDE-RISK",
+            "DEP-SSRI-AGE-CAUTION"
+          ]
+        }
+      },
+      {
+        "name": "reason",
+        "summary": "1 rule(s) fired",
+        "detail": {
+          "fired_ids": [
+            "CRC-ADJUVANT"
+          ]
+        }
+      },
+      {
+        "name": "ground",
+        "summary": "retrieval mode=embedding, citations attached per recommendation",
+        "detail": {
+          "query": "colorectal cancer stage III lymph node involvement egfr",
+          "mode": "embedding"
+        }
+      },
+      {
+        "name": "safety",
+        "summary": "0 finding(s), 0 block-level, 0 recommendation(s) held back",
+        "detail": {
+          "findings": []
+        }
+      },
+      {
+        "name": "explain",
+        "summary": "explanations ready for 1 recommendation(s)",
+        "detail": {}
+      }
+    ]
+  }
+}

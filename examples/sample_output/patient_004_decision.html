@@ -1,0 +1,48 @@
+<!doctype html><html><head><meta charset="utf-8">
+<title>GuideTwin decision - patient_004</title>
+<style>
+ body{font-family:system-ui,Arial,sans-serif;margin:2rem;color:#1a2238;max-width:980px}
+ h1{color:#2b3a67} h2{color:#2b3a67;margin-top:1.6rem}
+ table{border-collapse:collapse;margin:.6rem 0;width:100%}
+ td,th{border:1px solid #d0d7e2;padding:6px 10px;font-size:14px;text-align:left;vertical-align:top}
+ th{background:#eef2f8}
+ .rec{background:#f7f9fc;padding:.6rem 1rem;margin:.8rem 0;border-radius:4px}
+ .rec-head{font-weight:700;color:#2b3a67}
+ .snip{color:#555;font-style:italic}
+ details{margin:.3rem 0} summary{cursor:pointer;color:#2b3a67}
+ .note{color:#777;font-size:12px;margin-top:2rem}
+</style></head><body>
+<h1>GuideTwin decision - patient patient_004</h1>
+<p>This is a synthetic 22-year-old with depression. The pipeline surfaced 2 recommendations. This describes rules firing over a synthetic patient against a hand-written guideline subset, not validated clinical advice.</p>
+
+<h2>Extracted patient state</h2>
+<table><tr><th>Field</th><th>Value</th></tr><tr><td>patient_id</td><td>patient_004</td></tr><tr><td>age</td><td>22</td></tr><tr><td>condition</td><td>depression</td></tr><tr><td>measurements</td><td>phq9=16.0</td></tr></table>
+
+<h2>Recommendations</h2>
+
+            <div class="rec" style="border-left:5px solid #0a7d33">
+              <div class="rec-head">DEP-FIRSTLINE - strong</div>
+              <p>Offer evidence-based psychotherapy, an antidepressant, or both, chosen together with the patient based on preference and prior response.</p>
+              <details open><summary>Why (triggered by)</summary><ul><li>condition is depression</li><li>age 22 &gt;= 18</li><li>phq9 16.0 &gt;= 10.0</li></ul></details>
+              <details><summary>Guideline citations</summary><ul><li>First-line treatment of moderate depression - Synthetic Mental Health Guideline (teaching subset) / Depression / first-line (score 0.58)<br><span class='snip'>For adults with moderate major depressive disorder, first-line options include evidence-based psychotherapy, antidepressant medication, or a combination.</span></li></ul></details>
+              
+            </div>
+            <div class="rec" style="border-left:5px solid #0a7d33">
+              <div class="rec-head">DEP-SSRI-AGE-CAUTION - conditional</div>
+              <p>Arrange close follow-up in the first weeks of treatment, since younger patients warrant closer monitoring after starting an antidepressant.</p>
+              <details open><summary>Why (triggered by)</summary><ul><li>condition is depression</li><li>age 22 &lt;= 24</li></ul></details>
+              <details><summary>Guideline citations</summary><ul><li>Extra caution with antidepressants in young patients - Synthetic Mental Health Guideline (teaching subset) / Depression / monitoring (score 0.33)<br><span class='snip'>Patients under 25 who start an antidepressant warrant closer monitoring in the early weeks of treatment.</span></li></ul></details>
+              
+            </div>
+
+
+
+<h2>Plain-language explanations</h2>
+<ul><li>Suggestion (strong): Offer evidence-based psychotherapy, an antidepressant, or both, chosen together with the patient based on preference and prior response. This was triggered because condition is depression, age 22 &gt;= 18 and phq9 16.0 &gt;= 10.0. It is grounded in a guideline passage (Synthetic Mental Health Guideline (teaching subset), Depression / first-line, retrieval score 0.58): &quot;For adults with moderate major depressive disorder, first-line options include evidence-based psychotherapy, antidepressant medication, or a combination.&quot;</li><li>Suggestion (conditional): Arrange close follow-up in the first weeks of treatment, since younger patients warrant closer monitoring after starting an antidepressant. This was triggered because condition is depression and age 22 &lt;= 24. It is grounded in a guideline passage (Synthetic Mental Health Guideline (teaching subset), Depression / monitoring, retrieval score 0.33): &quot;Patients under 25 who start an antidepressant warrant closer monitoring in the early weeks of treatment.&quot;</li></ul>
+
+<h2>Agent trace (what the orchestrator did)</h2>
+<table><tr><th>#</th><th>Step</th><th>Summary</th></tr><tr><td>1</td><td>extract</td><td>condition=depression, stage=-, 1 measurements, 0 flags</td></tr><tr><td>2</td><td>scope</td><td>4 candidate rule(s) of 10 via the rule graph</td></tr><tr><td>3</td><td>reason</td><td>2 rule(s) fired</td></tr><tr><td>4</td><td>ground</td><td>retrieval mode=embedding, citations attached per recommendation</td></tr><tr><td>5</td><td>safety</td><td>0 finding(s), 0 block-level, 0 recommendation(s) held back</td></tr><tr><td>6</td><td>explain</td><td>explanations ready for 2 recommendation(s)</td></tr></table>
+
+<p class="note">Demonstration on synthetic data against a hand-written guideline
+subset. Not a medical device and not validated. Do not use for clinical decisions.</p>
+</body></html>

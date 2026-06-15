@@ -1,0 +1,49 @@
+[project]
+name = "guidetwin"
+version = "0.1.0"
+description = "Guideline-aware clinical decision support demo: free text to a structured patient state, RAG over guideline text plus a small rule graph, a deterministic reasoning engine, safety checks, and traceable explanations (synthetic, research only)."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Sasan Ardaneh" }]
+license = { text = "MIT" }
+keywords = [
+    "clinical decision support",
+    "guidelines",
+    "RAG",
+    "knowledge graph",
+    "LLM",
+    "explainability",
+    "safety",
+    "agent",
+    "synthetic data",
+]
+
+dependencies = [
+    "pydantic>=2.6",
+    "numpy>=1.26",
+    "networkx>=3.2",
+    "requests>=2.31",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+# Retrieval with real sentence embeddings. Without it, retrieval uses the
+# built-in lexical scorer, so the demo and tests still run offline.
+embeddings = ["sentence-transformers>=2.7", "torch>=2.2"]
+# The Streamlit viewer.
+app = ["streamlit>=1.30"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+guidetwin-demo = "guidetwin.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/guidetwin"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

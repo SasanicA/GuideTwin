@@ -1,0 +1,14 @@
+[
+  {
+    "rule_id": "PROSTATE-ADT-MONITORING",
+    "title": "Bone health monitoring on long-term androgen deprivation",
+    "condition_topic": "prostate cancer",
+    "when_text": "For a patient with prostate cancer on long-term androgen deprivation therapy.",
+    "recommend_text": "Monitor bone mineral density and discuss bone-protective measures, since androgen deprivation lowers bone density over time.",
+    "strength": "conditional",
+    "conditions": {"condition": "prostate cancer", "flag_true": ["on_adt"]},
+    "source": "Synthetic Oncology Guideline (teaching subset, on-disk)",
+    "section": "Prostate / supportive care",
+    "text": "Long-term androgen deprivation therapy in prostate cancer reduces bone mineral density and raises fracture risk over time. Periodic bone density monitoring and bone-protective measures (calcium, vitamin D, and weight-bearing activity, with bone-targeted agents where indicated) should be discussed."
+  }
+]

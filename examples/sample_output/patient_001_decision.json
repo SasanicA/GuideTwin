@@ -1,0 +1,139 @@
+{
+  "patient_id": "patient_001",
+  "state": {
+    "patient_id": "patient_001",
+    "age": 64,
+    "sex": "male",
+    "condition": "non-small cell lung cancer",
+    "stage": "IV",
+    "measurements": {
+      "egfr": 38.0
+    },
+    "flags": {},
+    "medications": [
+      "amlodipine"
+    ],
+    "allergies": [],
+    "problems": [
+      "metastatic disease",
+      "hypertension"
+    ],
+    "findings": [],
+    "source_text": "A 64-year-old man was diagnosed with stage IV non-small cell lung cancer.\nImaging confirmed metastatic disease. He has a history of well-controlled\nhypertension and takes amlodipine. No molecular profiling has been performed yet,\nand first-line systemic therapy is being considered. Recent laboratory results\nshow an eGFR of 38 mL/min/1.73m2. He has no known drug allergies."
+  },
+  "recommendations": [
+    {
+      "rule_id": "LUNG-MOLECULAR",
+      "text": "Order broad molecular profiling (including EGFR, ALK, ROS1, and PD-L1) before selecting first-line systemic therapy, so that targeted options are not missed.",
+      "strength": "strong",
+      "condition_topic": "non-small cell lung cancer",
+      "triggered_by": [
+        "condition is non-small cell lung cancer",
+        "stage IV in ['III', 'IV']"
+      ],
+      "citations": [
+        {
+          "rule_id": "LUNG-MOLECULAR",
+          "title": "Molecular testing in advanced NSCLC",
+          "source": "Synthetic Oncology Guideline (teaching subset)",
+          "section": "NSCLC / systemic therapy",
+          "score": 0.5249,
+          "snippet": "In advanced non-small cell lung cancer, broad molecular profiling is recommended before first-line systemic therapy."
+        }
+      ],
+      "safety": [],
+      "surfaced": true
+    },
+    {
+      "rule_id": "RENAL-DOSE-REVIEW",
+      "text": "Review and adjust the dose of renally cleared drugs and avoid nephrotoxic combinations, because reduced clearance raises the risk of toxicity.",
+      "strength": "strong",
+      "condition_topic": "general",
+      "triggered_by": [
+        "egfr 38.0 < 45.0"
+      ],
+      "citations": [
+        {
+          "rule_id": "RENAL-DOSE-REVIEW",
+          "title": "Dose review in reduced kidney function",
+          "source": "Synthetic Supportive Care Guideline (teaching subset)",
+          "section": "Supportive care / renal dosing",
+          "score": 0.3877,
+          "snippet": "Reduced kidney function lowers the clearance of many drugs and their metabolites."
+        }
+      ],
+      "safety": [],
+      "surfaced": true
+    }
+  ],
+  "safety": [],
+  "trace": {
+    "patient_id": "patient_001",
+    "steps": [
+      {
+        "name": "extract",
+        "summary": "condition=non-small cell lung cancer, stage=IV, 1 measurements, 0 flags",
+        "detail": {
+          "backend": "rules",
+          "condition": "non-small cell lung cancer"
+        }
+      },
+      {
+        "name": "scope",
+        "summary": "7 candidate rule(s) of 10 via the rule graph",
+        "detail": {
+          "graph": {
+            "n_nodes": 24,
+            "n_edges": 20,
+            "by_kind": {
+              "rule": 10,
+              "condition": 6,
+              "stage": 1,
+              "flag": 4,
+              "measurement": 3
+            }
+          },
+          "candidate_ids": [
+            "LUNG-MOLECULAR",
+            "LUNG-IO-CONTRAINDICATION",
+            "CRC-ADJUVANT",
+            "RENAL-DOSE-REVIEW",
+            "DEP-FIRSTLINE",
+            "DEP-SUICIDE-RISK",
+            "DEP-SSRI-AGE-CAUTION"
+          ]
+        }
+      },
+      {
+        "name": "reason",
+        "summary": "2 rule(s) fired",
+        "detail": {
+          "fired_ids": [
+            "LUNG-MOLECULAR",
+            "RENAL-DOSE-REVIEW"
+          ]
+        }
+      },
+      {
+        "name": "ground",
+        "summary": "retrieval mode=embedding, citations attached per recommendation",
+        "detail": {
+          "query": "non-small cell lung cancer stage IV metastatic disease hypertension egfr",
+          "mode": "embedding"
+        }
+      },
+      {
+        "name": "safety",
+        "summary": "0 finding(s), 0 block-level, 0 recommendation(s) held back",
+        "detail": {
+          "findings": []
+        }
+      },
+      {
+        "name": "explain",
+        "summary": "explanations ready for 2 recommendation(s)",
+        "detail": {}
+      }
+    ]
+  }
+}
